@@ -14,6 +14,8 @@ function AccountOperations() {
     loan: currentLoan,
     loanPurpose: currentLoanPurpose,
     convertingCurrency,
+    convertingCurrencyFailed,
+    error: currencyError,
     loanExists,
   } = useSelector(store => store.account);
 
@@ -67,6 +69,10 @@ function AccountOperations() {
             {convertingCurrency ? 'Converting...' : `Deposit ${depositAmount}`}
           </button>
         </div>
+
+        {convertingCurrencyFailed && (
+          <div className='error'>{currencyError}</div>
+        )}
 
         <div>
           <label>Withdraw</label>

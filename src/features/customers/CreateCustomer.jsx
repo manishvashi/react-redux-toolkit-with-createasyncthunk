@@ -5,11 +5,16 @@ import { createCustomer } from "./customerSlice";
 function Customer() {
   const [fullName, setFullName] = useState("");
   const [nationalId, setNationalId] = useState("");
+  const [error, setError] = useState("");
 
   const dispatch = useDispatch();
 
   function handleClick() {
-    if (!fullName || !nationalId) return;
+    if (!fullName || !nationalId) {
+      setError("Both full name and national ID are required.");
+      return;
+    }
+    setError("");
     dispatch(createCustomer(fullName, nationalId));
   }
 
@@ -33,6 +38,7 @@ function Customer() {
         </div>
         <button onClick={handleClick}>Create new customer</button>
       </div>
+      {error && <p style={{ color: "red" }}>{error}</p>}
     </div>
   );
 }
